@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-      - uses: dequelabs/axe-api-team-public/.github/actions/create-update-axe-core-pull-request-v1@1e4df60917cf5286eb32debfad0fe05757fbf266 # v1
+      - uses: dequelabs/axe-api-team-public/.github/actions/create-update-axe-core-pull-request-v1@445260fde5c1b8a13be92d4bf0bb86e5881e5ac1 # v1
         with:
           token: ${{ secrets.PAT }}
           # Disable the action's own checkout and Node setup; the steps above
