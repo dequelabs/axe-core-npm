@@ -50,6 +50,11 @@ const startDriver = async (
       .setChromeService(service);
   } else {
     builder = new Builder().forBrowser(config.browser);
+    if (config.browser === 'chrome' && config.chromedriverPath) {
+      builder.setChromeService(
+        new chrome.ServiceBuilder(config.chromedriverPath)
+      );
+    }
   }
 
   config.builder = builder;
