@@ -1,7 +1,8 @@
 import 'mocha';
+import { rejects } from 'node:assert/strict';
 import { assert } from 'chai';
 import { startDriver } from './webdriver';
-import { WebDriver } from 'selenium-webdriver';
+import { Builder, WebDriver } from 'selenium-webdriver';
 import chrome from 'selenium-webdriver/chrome';
 import path from 'path';
 import { WebdriverConfigParams } from '../types';
@@ -88,6 +89,21 @@ describe('startDriver', () => {
 
     assert.notEqual(config.chromedriverPath, CHROMEDRIVER_TEST_PATH);
     assert.equal(chromedriverPath, config.chromedriverPath);
+  });
+
+  it('uses the requested driver for headed chrome', async () => {
+    browser = 'chrome';
+    config.chromedriverPath = '/custom/chromedriver';
+    const service = sinon.spy(chrome, 'ServiceBuilder');
+    const stop = new Error('stop before launching the browser');
+    const build = sinon.stub(Builder.prototype, 'build').throws(stop);
+    try {
+      await rejects(startDriver(config), error => error === stop);
+      assert.isTrue(service.calledOnceWithExactly(config.chromedriverPath));
+    } finally {
+      build.restore();
+      service.restore();
+    }
   });
 
   it('passes multiple arguments argument to chromeOptions', async () => {
